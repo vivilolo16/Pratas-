@@ -1,0 +1,154 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f1ff;
+  color: #333;
+}
+
+/* CABEÇALHO */
+
+header {
+  background-color: #6c4ab6;
+  color: white;
+  padding: 20px 40px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 32px;
+}
+
+.cabecalho-link {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+main {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+main h2 {
+  margin-bottom: 30px;
+  color: #4d347f;
+}
+
+/* ÁREA DOS CARDS */
+
+section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* FLASHCARD */
+
+.cartao {
+  width: 300px;
+  height: 400px;
+
+  /* Cria o espaço 3D para o card */
+  perspective: 1000px;
+}
+
+/* PARTE INTERNA QUE GIRA */
+
+.cartao-interno {
+  width: 100%;
+  height: 100%;
+
+  position: relative;
+
+  transition: transform 0.8s;
+
+  /* Mantém o efeito 3D */
+  transform-style: preserve-3d;
+}
+
+/* FAZ O CARD GIRAR AO PASSAR O MOUSE */
+
+.cartao:hover .cartao-interno {
+  transform: rotateY(180deg);
+}
+
+/* FRENTE E VERSO */
+
+.cartao-frente,
+.cartao-verso {
+  width: 100%;
+  height: 100%;
+
+  position: absolute;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+
+  background-color: white;
+
+  border-radius: 15px;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+  /* Esconde a parte de trás */
+  backface-visibility: hidden;
+}
+
+/* VERSO DO CARD */
+
+.cartao-verso {
+  background-color: #e8ddff;
+
+  /* Começa virado para trás */
+  transform: rotateY(180deg);
+}
+
+/* IMAGENS */
+
+.cartao-imagem {
+  width: 180px;
+  height: 180px;
+
+  object-fit: cover;
+
+  border-radius: 10px;
+
+  margin-bottom: 20px;
+}
+
+/* TEXTO */
+
+.cartao p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* RODAPÉ */
+
+footer {
+  margin-top: 40px;
+
+  padding: 20px;
+
+  text-align: center;
+
+  background-color: #6c4ab6;
+
+  color: white;
+}
